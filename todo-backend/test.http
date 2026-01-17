@@ -1,0 +1,61 @@
+### Todo API Test Endpoints
+### Use the REST Client extension in VS Code to test these endpoints
+### Ctrl+Alt+R to send request
+
+@baseUrl = http://localhost:5000
+@contentType = application/json
+
+### 1. GET all todos
+GET {{baseUrl}}/api/todos
+
+###
+
+### 2. POST - Create a new todo
+POST {{baseUrl}}/api/todos
+Content-Type: {{contentType}}
+
+{
+  "todo": "Buy groceries",
+  "completed": false
+}
+
+###
+
+### 3. POST - Create another todo (for testing)
+POST {{baseUrl}}/api/todos
+Content-Type: {{contentType}}
+
+{
+  "todo": "Complete the project",
+  "completed": false
+}
+
+###
+
+### 4. PUT - Update a todo (Replace ID with actual MongoDB _id)
+PUT {{baseUrl}}/api/todos/REPLACE_WITH_ACTUAL_ID
+Content-Type: {{contentType}}
+
+{
+  "todo": "Buy groceries and cook dinner"
+}
+
+###
+
+### 5. PATCH - Toggle todo completion (Replace ID with actual MongoDB _id)
+PATCH {{baseUrl}}/api/todos/REPLACE_WITH_ACTUAL_ID/toggle
+Content-Type: {{contentType}}
+
+###
+
+### 6. DELETE - Delete a todo (Replace ID with actual MongoDB _id)
+DELETE {{baseUrl}}/api/todos/REPLACE_WITH_ACTUAL_ID
+Content-Type: {{contentType}}
+
+###
+
+### NOTES:
+### - Replace REPLACE_WITH_ACTUAL_ID with actual MongoDB ObjectId from GET response
+### - Example MongoDB ID: 67899f1c2a4b8e5d9f7c1a2b
+### - Use REST Client extension (REST Client by Huachao Mao)
+### - After running GET, copy the _id from response and paste in other requests
